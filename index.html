@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư Mời Tốt Nghiệp - Đặng Phước Dực</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, 
+                #0a0a0a 0%, 
+                #1a1a2e 30%, 
+                #16213e 60%, 
+                #0f0f23 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 1rem;
+        }
+
+        /* Background glow effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(212, 175, 55, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            background: rgba(15, 15, 20, 0.95);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 35px;
+            padding: 3.5rem 3rem;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(212, 175, 55, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                0 0 120px rgba(212, 175, 55, 0.08);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .container:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 50px 100px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(212, 175, 55, 0.2),
+                0 0 200px rgba(212, 175, 55, 0.15);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Title */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            animation: fadeInUp 1s 0.2s forwards;
+        }
+
+        /* Name */
+        .graduate-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af37, #f7dc6f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.03em;
+            opacity: 0;
+            animation: fadeInUp 1s 0.4s forwards;
+        }
+
+        /* Info sections */
+        .info-section {
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+        }
+
+        .info-section:nth-child(3) { animation-delay: 0.6s; }
+        .info-section:nth-child(4) { animation-delay: 0.8s; }
+        .info-section:nth-child(5) { animation-delay: 1s; }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: #d4af37;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .info-text {
+            font-size: 1.25rem;
+            color: #e8e8e8;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Message */
+        .message-section {
+            margin: 3rem 0;
+            padding: 2.5rem 2rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.03));
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 25px;
+            text-align: left;
+            opacity: 0;
+            animation: fadeInUp 1.2s 1.2s forwards;
+            backdrop-filter: blur(15px);
+        }
+
+        .message-text {
+            font-size: 1.1rem;
+            color: #d0d0d0;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .message-text strong {
+            color: #d4af37;
+            font-weight: 500;
+        }
+
+        /* Countdown Section */
+        .countdown-section {
+            margin: 3rem 0;
+            padding: 2.5rem 2rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.06));
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 25px;
+            opacity: 0;
+            animation: fadeInUp 1s 1.4s forwards;
+            backdrop-filter: blur(20px);
+        }
+
+        .countdown-title {
+            font-size: 1.2rem;
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 1.5rem 1rem;
+            min-width: 90px;
+            transition: all 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .countdown-number {
+            display: block;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+            margin-bottom: 0.5rem;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            color: #a8a8a8;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .countdown-finished {
+            font-size: 2rem;
+            color: #d4af37;
+            font-weight: 700;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+            animation: celebrate 2s ease-in-out infinite;
+        }
+
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* Closing quote */
+        .closing-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #d4af37;
+            font-weight: 500;
+            margin: 2rem 0;
+            opacity: 0;
+            animation: fadeInUp 1s 1.6s forwards;
+            letter-spacing: 0.02em;
+        }
+
+        /* Contact */
+        .contact-section {
+            padding: 2rem 0;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s 1.8s forwards;
+        }
+
+        .contact-phone {
+            font-size: 1.4rem;
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .contact-text {
+            color: #b8b8b8;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 2.5rem 2rem;
+                margin: 0.5rem;
+                border-radius: 25px;
+            }
+            
+            .countdown-container {
+                gap: 1rem;
+            }
+            
+            .countdown-item {
+                min-width: 75px;
+                padding: 1.2rem 0.8rem;
+            }
+            
+            .message-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .countdown-container {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+            
+            .countdown-item {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Main Title -->
+        <h1 class="main-title">LỄ TỐT NGHIỆP</h1>
+        
+        <!-- Graduate Name -->
+        <div class="graduate-name">Đặng Phước Dực</div>
+        
+        <!-- Time Info -->
+        <div class="info-section">
+            <div class="info-label">⏰ Thời gian</div>
+            <div class="info-text">13:30 – Chủ Nhật, 19/04/2026</div>
+        </div>
+        
+        <!-- Location Info -->
+        <div class="info-section">
+            <div class="info-label">📍 Địa điểm</div>
+            <div class="info-text">Trường Kinh Tế Huế<br>99 Hồ Đắc Di</div>
+        </div>
+
+        <!-- Personal Message -->
+        <div class="message-section">
+            <div class="message-text">
+                “Sau một hành trình dài với nhiều nỗ lực và kỷ niệm, mình đã chạm đến một cột mốc quan trọng trong cuộc đời – <strong>lễ tốt nghiệp</strong>.<br><br>
+                
+                Chặng đường ấy trở nên ý nghĩa hơn bao giờ hết khi luôn có <strong>gia đình, bạn bè</strong> và những người thân yêu đồng hành, sẻ chia và tiếp thêm động lực cho mình từng ngày.<br><br>
+                
+                Vì vậy, mình trân trọng gửi lời mời đến <strong>bạn</strong> – những người đã góp phần làm nên hành trình này – đến tham dự và <strong>chung vui</strong> cùng mình trong khoảnh khắc đặc biệt sắp tới.<br><br>
+                
+                Sự hiện diện của bạn không chỉ là <strong>niềm vui</strong>, mà còn là món quà quý giá giúp ngày hôm ấy trở nên trọn vẹn và đáng nhớ hơn bao giờ hết.<br><br>
+                
+                <strong>Mình rất mong được gặp bạn trong ngày ý nghĩa này!</strong>”
+            </div>
+        </div>
+
+        <!-- COUNTDOWN SECTION -->
+        <div class="countdown-section" id="countdownSection">
+            <div class="countdown-title">⏳ Thời gian còn lại</div>
+            <div class="countdown-container" id="countdownContainer">
+                <!-- Countdown items populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Closing Quote -->
+        <div class="closing-quote">
+            “Một hành trình khép lại – một chặng đường mới bắt đầu.”
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+            <div class="contact-phone">📞 Liên hệ: 0585 585 022</div>
+            <div class="contact-text">
+                Rất mong được gặp bạn trong ngày đặc biệt này!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // COUNTDOWN LOGIC - CHÍNH XÁC 100%
+        const target = new Date("2026-04-19T13:30:00").getTime();
+        const countdownContainer = document.getElementById('countdownContainer');
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = target - now;
+
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownContainer.innerHTML = `
+                    <div class="countdown-item">
+                        <span class="countdown-number">${days}</span>
+                        <span class="countdown-label">Ngày</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number">${hours.toString().padStart(2, '0')}</span>
+                        <span class="countdown-label">Giờ</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number">${minutes.toString().padStart(2, '0')}</span>
+                        <span class="countdown-label">Phút</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number">${seconds.toString().padStart(2, '0')}</span>
+                        <span class="countdown-label">Giây</span>
+                    </div>
+                `;
+            } else {
+                countdownContainer.innerHTML = `
+                    <div class="countdown-finished">
+                        🎉 Đã đến ngày tốt nghiệp!
+                    </div>
+                `;
+            }
+        }
+
+        // Cập nhật countdown mỗi giây - CHẠY CHÍNH XÁC
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Gọi lần đầu
+
+        // Thêm hiệu ứng particle nhẹ (optional)
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.style.cssText = `
+                position: fixed;
+                width: 4px;
+                height: 4px;
+                background: rgba(212, 175, 55, 0.6);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 1000;
+                left: ${Math.random() * 100}vw;
+                top: 100vh;
+                animation: floatUp 6s linear infinite;
+            `;
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.remove();
+                }
+            }, 6000);
+        }
+
+        const floatStyle = document.createElement('style');
+        floatStyle.textContent = `
+            @keyframes floatUp {
+                to {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(floatStyle);
+
+        // Tạo particle ngẫu nhiên (rất nhẹ)
+        setInterval(() => {
+            if (Math.random() < 0.1) {
+                createParticle();
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
